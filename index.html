@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تجربة الكاميرا</title>
+  <style>
+    body { text-align: center; font-family: Arial; background: #111; color: white; }
+    video, canvas { margin-top: 15px; border-radius: 10px; }
+    button { padding: 10px 20px; margin: 10px; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>📸 تجربة تشغيل الكاميرا</h2>
+<p>اضغط تشغيل ووافق على إذن الكاميرا</p>
+
+<video id="video" width="300" autoplay></video>
+<br>
+<button onclick="startCamera()">تشغيل الكاميرا</button>
+<button onclick="takePhoto()">التقاط صورة</button>
+
+<br>
+<canvas id="canvas" width="300"></canvas>
+
+<script>
+let video = document.getElementById('video');
+let canvas = document.getElementById('canvas');
+let ctx = canvas.getContext('2d');
+
+function startCamera() {
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+      video.srcObject = stream;
+    })
+    .catch(err => {
+      alert("لازم توافق على الكاميرا أولاً");
+    });
+}
+
+function takePhoto() {
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+}
+</script>
+
+</body>
+</html>
